@@ -1,0 +1,12 @@
+{#- Stats grid. Numbers and labels live in src/_data/stats.json; edit them there.
+    Each page wraps this in its own <section class="stats-bar"> (with or without a heading). -#}
+<dl class="stats-grid">
+  {%- for key in ["years", "team", "retention", "jobs"] %}
+  {%- set s = stats[key] %}
+  <div class="stat reveal{% if not loop.first %} reveal-delay-{{ loop.index0 }}{% endif %}">
+    <div class="stat__icon" aria-hidden="true"><img src="/images/icons/{{ s.icon }}" alt="" width="22" height="22"></div>
+    <dt class="stat__number">{{ s.number }}</dt>
+    <dd class="stat__label">{{ s.label }}</dd>
+  </div>
+  {%- endfor %}
+</dl>

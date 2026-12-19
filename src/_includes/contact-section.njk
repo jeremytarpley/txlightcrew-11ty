@@ -1,0 +1,50 @@
+{#- Contact section (shared layout). Each page sets its own details in front matter:
+    contact:
+      id: area-contact            # optional id on the <section>
+      title: "Contact Us"         # optional, defaults to "Contact Us"
+      lead: "Contact Texas Light Crew for ..."   # optional; shown in italics unless leadPlain: true
+      leadPlain: true             # optional
+      labelFirst: true            # optional: show each item's label above its link
+      items:                      # email and phone rows, in order (the College Station address is always added last)
+        - email: wacosales@texaslightcrew.com
+          label: Waco area
+        - phone: 979-436-4278     # written as it should appear; the tel: link is built from the digits
+          label: Call or text us
+      ctaText: "Request a free quote for your home in Waco."   # optional
+    Write plain text (& not &amp;); it is escaped automatically. -#}
+<section class="contact-section section"{% if contact.id %} id="{{ contact.id }}"{% endif %} aria-labelledby="contact-title">
+  <div class="container">
+    <div class="contact-section__inner">
+      <div class="contact-info reveal">
+        <span class="section-eyebrow">Get in Touch</span>
+        <h2 class="section-title" id="contact-title">{{ contact.title or "Contact Us" }}</h2>
+        {%- if contact.lead %}
+        <p class="section-lead">{% if contact.leadPlain %}{{ contact.lead }}{% else %}<em>{{ contact.lead }}</em>{% endif %}</p>
+        {%- endif %}
+        <div class="contact-list">
+          {%- for item in contact.items %}
+          {%- if item.email %}
+                        {%- set link = '<a href="mailto:' + (item.email | escape) + '">' + (item.email | escape) + '</a>' %}
+          {%- else %}
+            {%- set link = '<a href="tel:' + (item.phone | replace(r/\D/g, "")) + '">' + (item.phone | escape) + '</a>' %}
+          {%- endif %}
+          <div class="contact-item">
+            <div class="contact-item__icon" aria-hidden="true">{% if item.email %}<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>{% else %}<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.8a19.79 19.79 0 01-3.07-8.66A2 2 0 012 0h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 14h.01v2.92z"/></svg>{% endif %}</div>
+            <div class="contact-item__body">{% if contact.labelFirst %}<p>{{ item.label }}</p>{{ link | safe }}{% else %}{{ link | safe }}<p>{{ item.label }}</p>{% endif %}</div>
+          </div>
+          {%- endfor %}
+          <div class="contact-item">
+            <div class="contact-item__icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+            <div class="contact-item__body"><span>12850 Old Wellborn Rd</span><p>College Station, TX 77845</p></div>
+          </div>
+        </div>
+      </div>
+      <div class="contact-cta-box reveal reveal-delay-1">
+        <h3>Ready to Get Started?</h3>
+        <p>{{ contact.ctaText or "Request a free quote for your home or property." }}</p>
+        <button class="btn btn--primary" data-quote-trigger aria-haspopup="dialog">Get Your Free Quote</button>
+        <a href="/contact-us/" class="btn btn--outline">Contact Us</a>
+      </div>
+    </div>
+  </div>
+</section>

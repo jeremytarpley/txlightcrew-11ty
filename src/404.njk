@@ -1,0 +1,51 @@
+---
+layout: base.njk
+permalink: /404.html
+title: "Page Not Found | Texas Light Crew"
+description: "The page you were looking for could not be found. Find Christmas light installation in your area or get a free quote from Texas Light Crew."
+noindex: true
+sitemapExclude: true
+eleventyExcludeFromCollections: true
+preloadImage: "/images/projects/stone-home-red-white-c9.webp"
+---
+{#
+  404 page. GitHub Pages and Cloudflare Pages serve /404.html for any missing URL,
+  so every link and asset here must be root-relative ("/..."), never relative.
+  `noindex: true` makes base.njk output "noindex, follow" and skip the canonical and og:url tags.
+#}
+
+<section class="hero" aria-labelledby="page-title">
+  <div class="hero__bg" aria-hidden="true"></div>
+  <div class="hero__lights" aria-hidden="true"></div>
+  <div class="hero__image" aria-hidden="true">
+    <img src="/images/projects/stone-home-red-white-c9.webp" alt="" width="900" height="900" fetchpriority="high" decoding="async">
+  </div>
+  <div class="hero__overlay" aria-hidden="true"></div>
+  <div class="container">
+    <div class="hero__content">
+      <span class="hero__eyebrow">Error 404</span>
+      <h1 class="hero__title" id="page-title">Sorry, We Couldn&rsquo;t Find That Page</h1>
+      <p class="hero__sub">The page may have moved when we updated our website. Pick your area below, or get a free quote for your Christmas lights.</p>
+      <div class="hero__ctas">
+        <button class="btn btn--primary" data-quote-trigger aria-haspopup="dialog">Get Your Free Quote</button>
+        <a href="/" class="btn btn--outline">Go to the Homepage</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="service-block service-block--alt section" aria-labelledby="areas-title">
+  <div class="container">
+    <h2 class="section-title" id="areas-title">Christmas Light Installation Near You</h2>
+    <p class="section-lead">Choose your area to see local photos, towns we cover and your local crew.</p>
+    <ul class="areas-list" role="list">
+      <li><a href="/professional-christmas-light-installation-in-bryan-college-station-tx/">Christmas light installation in Bryan &amp; College Station<span>Navasota, Brenham, Brazos &amp; Robertson counties</span></a></li>
+      <li><a href="/professional-christmas-light-installation-in-temple-tx/">Christmas light installation in Temple, Belton &amp; Salado<span>Troy, Hewitt, Lorena &amp; nearby</span></a></li>
+      <li><a href="/professional-christmas-light-installation-in-waco-tx/">Christmas light installation in Waco<span>Waco and north</span></a></li>
+      <li><a href="/professional-christmas-light-installation-in-leander-tx/">Christmas light installation in Leander, Cedar Park &amp; Liberty Hill<span>Liberty Hill &amp; nearby</span></a></li>
+      <li><a href="/professional-christmas-light-installation-in-georgetown-round-rock-pflugerville-tx/">Christmas light installation in Georgetown, Round Rock &amp; Pflugerville<span>Pflugerville &amp; nearby</span></a></li>
+      <li><a href="/commercial-christmas-lighting/">Commercial &amp; HOA Christmas lighting<span>Businesses, HOAs &amp; cities</span></a></li>
+    </ul>
+    <p class="body-copy options-note">Looking for something else? See our <a href="/services/">services</a>, <a href="/christmas-light-options/">Christmas light options</a>, <a href="/projects/">recent projects</a> or <a href="/about-us/">our team</a>, or <a href="/contact-us/">contact us</a>.</p>
+  </div>
+</section>

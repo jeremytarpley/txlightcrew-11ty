@@ -1,0 +1,36 @@
+{#- Residential "How It Works" steps, shared by the area pages.
+    Set bookingNote: true in front matter to show the "Installs start mid-October" note.
+    Set processTitle to change the heading. -#}
+<section class="process section" aria-labelledby="process-title">
+  <div class="container">
+    <div class="process__grid">
+      <div>
+        <span class="section-eyebrow">How It Works</span>
+        <h2 class="section-title" id="process-title">{{ processTitle or "How to get a quote to hang Christmas lights on your home" }}</h2>
+        <p class="section-lead">Our process from quote to installation:</p>
+        {%- if bookingNote %}
+        <p class="body-copy booking-note"><strong>Installs start mid-October.</strong> Book early to lock in your date and have your lights up before Thanksgiving.</p>
+        {%- endif %}
+        <button class="btn btn--primary" data-quote-trigger aria-haspopup="dialog">Get Your Free Quote</button>
+      </div>
+      <ol class="process__steps">
+        <li class="process-step reveal">
+          <span class="process-step__num" aria-hidden="true">1</span>
+          <div class="process-step__body"><p><strong>Send Us Your Address &amp; Inspiration Photos</strong></p></div>
+        </li>
+        <li class="process-step reveal">
+          <span class="process-step__num" aria-hidden="true">2</span>
+          <div class="process-step__body"><p><strong>We Send You a Mock-Up of Your Christmas Lights</strong></p></div>
+        </li>
+        <li class="process-step reveal">
+          <span class="process-step__num" aria-hidden="true">3</span>
+          <div class="process-step__body"><p><strong>After Approval, We Will Send You a Personalized Two-Part Quote:</strong></p><ul class="step-list"><li>The Supply Cost of Lights</li><li>The Labor Cost for Hanging Your Lights</li></ul></div>
+        </li>
+        <li class="process-step reveal">
+          <span class="process-step__num" aria-hidden="true">4</span>
+          <div class="process-step__body"><p><strong>Then We Will Schedule Your Installation &amp; Invoice You After the Job is Done!</strong></p><p>After the holidays, we&rsquo;ll take your lights down, pack them neatly and put them away for you!</p></div>
+        </li>
+      </ol>
+    </div>
+  </div>
+</section>

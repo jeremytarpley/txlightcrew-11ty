@@ -1,0 +1,6 @@
+{
+  "years":     { "number": "11",     "label": "Years of Experience",                       "icon": "icon-years.svg" },
+  "team":      { "number": "30+",    "label": "Local First Responders & Firefighters",     "icon": "icon-team.svg" },
+  "retention": { "number": "96%",    "label": "Customer Retention Year to Year",           "icon": "icon-retention.svg" },
+  "jobs":      { "number": "1,000+", "label": "Commercial & Residential Jobs Last Year",   "icon": "icon-jobs.svg" }
+}

@@ -1,0 +1,38 @@
+<header class="site-header" id="site-header" role="banner">
+  <a href="/" class="header-logo" aria-label="Texas Light Crew — Home">
+    <img src="/images/logo.svg" alt="Texas Light Crew" width="160" height="48">
+  </a>
+
+  <button class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="Open navigation menu">
+    <span class="nav-toggle__bar"></span>
+    <span class="nav-toggle__bar"></span>
+    <span class="nav-toggle__bar"></span>
+  </button>
+
+  <nav class="primary-nav" id="primary-nav" aria-label="Primary navigation">
+    <ul class="nav-list" role="list">
+      <li><a href="/" class="nav-link">Home</a></li>
+      <li class="nav-item--dropdown">
+        <button class="nav-link nav-link--dropdown" aria-expanded="false" aria-haspopup="true">
+          Service Areas <span aria-hidden="true">▾</span>
+        </button>
+        <ul class="dropdown-menu" role="list">
+          <li><a href="/professional-christmas-light-installation-in-bryan-college-station-tx/" class="dropdown-link"{% if page.url == "/professional-christmas-light-installation-in-bryan-college-station-tx/" %} aria-current="page"{% endif %}>Bryan / College Station</a></li>
+          <li><a href="/professional-christmas-light-installation-in-georgetown-round-rock-pflugerville-tx/" class="dropdown-link"{% if page.url == "/professional-christmas-light-installation-in-georgetown-round-rock-pflugerville-tx/" %} aria-current="page"{% endif %}>Georgetown / Round Rock / Pflugerville</a></li>
+          <li><a href="/professional-christmas-light-installation-in-leander-tx/" class="dropdown-link"{% if page.url == "/professional-christmas-light-installation-in-leander-tx/" %} aria-current="page"{% endif %}>Leander / Liberty Hill / Cedar Park</a></li>
+          <li><a href="/professional-christmas-light-installation-in-temple-tx/" class="dropdown-link"{% if page.url == "/professional-christmas-light-installation-in-temple-tx/" %} aria-current="page"{% endif %}>Temple / Belton / Salado</a></li>
+          <li><a href="/professional-christmas-light-installation-in-waco-tx/" class="dropdown-link"{% if page.url == "/professional-christmas-light-installation-in-waco-tx/" %} aria-current="page"{% endif %}>Waco</a></li>
+          <li><a href="/commercial-christmas-lighting/" class="dropdown-link"{% if page.url == "/commercial-christmas-lighting/" %} aria-current="page"{% endif %}>Commercial &amp; HOA Lighting</a></li>
+        </ul>
+      </li>
+      <li><a href="/services/" class="nav-link"{% if page.url == "/services/" %} aria-current="page"{% endif %}>Services</a></li>
+      <li><a href="/christmas-light-options/" class="nav-link"{% if page.url == "/christmas-light-options/" %} aria-current="page"{% endif %}>Light Options</a></li>
+      <li><a href="/projects/" class="nav-link"{% if page.url == "/projects/" %} aria-current="page"{% endif %}>Projects</a></li>
+      <li><a href="/about-us/" class="nav-link"{% if page.url == "/about-us/" %} aria-current="page"{% endif %}>About</a></li>
+      <li><a href="/contact-us/" class="nav-link"{% if page.url == "/contact-us/" %} aria-current="page"{% endif %}>Contact</a></li>
+    </ul>
+    <button class="btn btn--primary nav-cta" id="header-quote-btn" aria-haspopup="dialog">Get a Free Quote</button>
+  </nav>
+
+  <div class="nav-backdrop" id="nav-backdrop" aria-hidden="true"></div>
+</header>
