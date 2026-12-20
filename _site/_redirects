@@ -1,0 +1,5 @@
+# Cloudflare Pages 301 redirects (other hosts ignore this file).
+# Keep in step with src/_data/redirects.json, which builds the host-independent fallback pages.
+/professional-christmas-light-installation-in-college-station-tx/ /professional-christmas-light-installation-in-bryan-college-station-tx/ 301
+/free-quote/ /contact-us/ 301
+/projects/page/2/ /projects/ 301

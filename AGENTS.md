@@ -36,6 +36,7 @@ No test or lint scripts are defined.
 - `src/about-us.njk`: About Us page (`/about-us/`, live URL kept). Photos in `src/images/about/`; the gallery reuses three photos from `src/images/projects/`. Page CSS is under "ABOUT PAGE" at the end of `main.css` (`.about-history`, `.values-grid`, `.team-grid`, `.team-card`). Email is bcssales, as on the live page.
 - `src/contact-us.njk`: Contact page (`/contact-us/`, live URL kept). Hero image `src/images/contact/contact-1200.webp` (from the old site's `contact.jpg`). Lists both live emails (bcssales for residential, austinsales for Austin commercial), phone, address and the SMS consent text. Quote buttons open the Jobber pop-up (`data-quote-trigger`); the page has no per-location links of its own. Page CSS is under "CONTACT PAGE" at the end of `main.css`.
 - `src/privacy.njk` and `src/terms.njk`: Privacy Policy (`/privacy/`) and SMS/website Terms & Conditions (`/terms/`), live URLs kept, text copied verbatim from the live pages (both "Last updated: September 23, 2026"). No hero; the article uses `.legal` classes ("LEGAL PAGES" at the end of `main.css`). The footer's bottom bar (`.footer-legal` in `footer.njk`) links to both on every page (added 2026-12-19, replacing the earlier decision to leave them off). The contact page's SMS consent text still omits the live "See our SMS Terms and Privacy Policy" sentence; add the links there if wanted.
+- Homepage hero video: `src/video/hero.mp4` (1280px wide, no audio, about 1.3 MB, re-encoded from the live site's `Christmas-light-installation-h264.mp4`, which stays in `src/video/` but is not copied to the build). The `<video id="hero-video">` sits under the hero image in `index.njk`; `main.js` ("HERO VIDEO") starts it after page load, skips it for reduced-motion, Save-Data, 3G-or-slower and low-bandwidth (Chromium-only checks) visitors, falls back to the photo if it can't play through within 4 seconds or stalls twice in the first 10 seconds, and shows a pause/play button (WCAG 2.2.2). The hero image stays as the LCP image and fallback.
 - `src/_layouts/base.njk`: base layout, includes inlined critical CSS. Social share image tags (`og:image`, `twitter:image`) default to `src/images/social/default-1200x630.jpg`; a page can set front matter `ogImage` (root-relative path), `ogImageAlt`, `ogImageWidth`, `ogImageHeight` to override. Skipped on `noindex` pages.
 - `src/_includes/`: header, footer, quote modal
 - `src/css/main.css`: full stylesheet
@@ -55,7 +56,9 @@ No test or lint scripts are defined.
 - `<lastmod>` comes from each page's last git commit (`addGlobalData("date", "git Last Modified")` in `.eleventy.js`). The build must have full git history: on GitHub Actions use `actions/checkout` with `fetch-depth: 0`; with a shallow clone every page gets the same date. Check Cloudflare Pages' clone depth if building there.
 - `src/404.njk` builds `/404.html` (see "SEO work in progress").
 - `src/robots.njk` builds `/robots.txt`, which allows everything and points to the sitemap.
-- `src/redirects.njk` + `src/_data/redirects.json`: each `{ "from", "to" }` entry builds an HTML page at the old URL with an instant meta refresh, a canonical link to the new URL and `noindex`. Works on any static host. When you move a page, change its `permalink` and add an entry here. (Hosts' own 301 rules, e.g. a Cloudflare `_redirects` file, could be added later, but the build must not rely on them.)
+- `src/llms.njk` builds `/llms.txt` (summary and page links for AI tools). It is hand-written, so update it when pages are added, removed or renamed, or when phone numbers or service areas change.
+- `src/redirects.njk` + `src/_data/redirects.json`: each `{ "from", "to" }` entry builds an HTML page at the old URL with an instant meta refresh, a canonical link to the new URL and `noindex`. Works on any static host. When you move a page, change its `permalink` and add an entry here. `src/_redirects` adds real 301s for Cloudflare Pages (same entries, copied to `_site/`). When you add a redirect, add it to both files; the build must not rely on `_redirects` alone.
+- `src/_headers` is copied to `_site/` for Cloudflare Pages (security headers and cache times: CSS/JS 1 hour, images 1 week, fonts 1 year). Other hosts ignore it.
 - `src/.nojekyll` is copied to `_site/` so GitHub Pages serves the build without Jekyll processing; other hosts ignore it.
 - These three templates set `eleventyExcludeFromCollections: true`, so they never appear in the sitemap.
 
@@ -64,7 +67,9 @@ No test or lint scripts are defined.
 - Commit author: Jeremy Tarpley <jeremytarpley@tamu.edu>.
 
 ## Deployment
+- `wrangler.jsonc` deploys `_site` as a Cloudflare Worker with static assets, named `txlightcrew-11ty` (test copy at https://txlightcrew-11ty.jeremytarpley.workers.dev/ from the jeremytarpley/txlightcrew-11ty repo). Run `npm run build` first, then `npx wrangler deploy`. `not_found_handling: "404-page"` serves `/404.html` for missing URLs; `_headers` and `_redirects` in `_site/` work with Workers static assets too.
 - As of 2026-12-19, this repo (tlcoperations/txlightcrew) is not connected to any host or the production site. Pushing does not deploy anything.
+- Cloudflare Pages settings: build command `npm install && npm run build`, output directory `_site`. `.nvmrc` pins Node 22. After the first deploy, check that `/sitemap.xml` `<lastmod>` dates differ by page; if all are the same the clone is shallow, so build with GitHub Actions (`fetch-depth: 0`) and deploy with Wrangler instead.
 - On any host: build command `npm install && npm run build`, publish directory `_site`, full git history (see Sitemap section).
 - After launch: submit `https://texaslightcrew.com/sitemap.xml` in Google Search Console and Bing Webmaster Tools.
 
@@ -81,7 +86,7 @@ No test or lint scripts are defined.
 
 ## Known gaps (as of 2026-11-29)
 - `src/` has the homepage, the commercial page, the five area pages and the Projects, About Us, Contact, Services and Christmas light options pages. `/services/` now has a source file (`src/services.njk`).
-- `package-lock.json` is listed in `.gitignore`.
+- `package-lock.json` is committed (removed from `.gitignore` 2026-12-19) so host builds install the same versions.
 
 - Contact details follow the live site: phone 979-436-4278 (Austin-area pages may use (512) 240-9890; see below) and 12850 Old Wellborn Rd, College Station, TX 77845 on every page; email addresses vary by page, so copy them from the matching live page.
 - Exception: the Georgetown/Round Rock/Pflugerville page uses the Austin number (512) 240-9890 in its contact section and JSON-LD, matching the live page (decided 2026-12-19). The footer still shows 979-436-4278.
@@ -114,7 +119,7 @@ These came out of the AEO/AI-search review. Each needs a business decision or fa
 - Homepage images are WebP in `src/images/home/` (shared with the area and commercial pages). Keep existing `width`/`height` attributes; the CSS crops to them.
 
 ### Still open
-- Old live URLs with no page on the new site: `/professional-christmas-light-installation-in-college-station-tx/` (indexed; redirect to the BCS page), `/free-quote/` (build or redirect). Add entries to `src/_data/redirects.json` once Jeremy decides. (`/privacy/` and `/terms/`: decided to drop the links, see Structure.)
+- Old live URLs with no page on the new site: `/professional-christmas-light-installation-in-college-station-tx/` redirects to the BCS page and `/free-quote/` to `/contact-us/` (added 2026-12-19, in `redirects.json` and `_redirects`; Jeremy can change the targets). (`/privacy/` and `/terms/`: decided to drop the links, see Structure.)
 - Header check: the new "Light Options" item makes the desktop nav seven items. `main.css` tightens its spacing from 900 to 1179px, but nobody has looked at it in a browser at those widths. Check before launch.
 - After launch, point each Google Business Profile's website link at its own area page.
 

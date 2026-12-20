@@ -12,6 +12,103 @@
     onScroll();
   }
 
+  /* === HERO VIDEO ===
+     Decorative background video. It only starts when the visitor allows motion
+     and the connection looks fast enough, and it switches back to the still photo
+     if playback is not smooth. The pause button (WCAG 2.2.2) lets anyone stop it. */
+  (function () {
+    const video = document.getElementById('hero-video');
+    const toggle = document.getElementById('hero-video-toggle');
+    if (!video || !toggle) return;
+
+    const WAIT_FOR_BUFFER_MS = 4000;  // must be able to play through by then
+    const WATCH_STALLS_MS = 10000;    // watch for stalls this long after it starts
+    const MAX_STALLS = 2;
+
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const conn = navigator.connection || {};
+    // Only Chromium-based browsers report these; others rely on the playback checks below.
+    if (conn.saveData) return;
+    if (/^(slow-2g|2g|3g)$/.test(conn.effectiveType || '')) return;
+    if (conn.downlink && conn.downlink < 1.5) return;
+
+    let gaveUp = false;
+    let userPaused = false;
+    let stalls = 0;
+    let bufferTimer;
+    let watchTimer;
+
+    function setState(playing) {
+      video.parentElement.classList.add('has-video');
+      video.classList.toggle('is-playing', playing);
+      video.classList.toggle('is-paused', !playing);
+      toggle.classList.toggle('is-paused', !playing);
+      toggle.setAttribute('aria-label', playing ? 'Pause background video' : 'Play background video');
+    }
+
+    // Slow or choppy: stop, stop downloading, and show the still photo again.
+    function giveUp() {
+      if (gaveUp) return;
+      gaveUp = true;
+      clearTimeout(bufferTimer);
+      clearTimeout(watchTimer);
+      video.pause();
+      video.classList.remove('is-playing', 'is-paused');
+      video.parentElement.classList.remove('has-video');
+      toggle.hidden = true;
+      while (video.firstChild) video.removeChild(video.firstChild);
+      video.removeAttribute('src');
+      video.load();
+    }
+
+    function start() {
+      if (gaveUp || reduceMotion.matches) return;
+      const attempt = video.play();
+      if (!attempt || !attempt.then) return;
+      attempt.then(function () {
+        if (gaveUp) return;
+        toggle.hidden = false;
+        setState(true);
+        // Not enough data to play through soon: the connection is too slow.
+        bufferTimer = setTimeout(function () {
+          if (video.readyState < 4 && !userPaused) giveUp();
+        }, WAIT_FOR_BUFFER_MS);
+        watchTimer = setTimeout(function () { stalls = -Infinity; }, WATCH_STALLS_MS);
+      }).catch(function () { /* autoplay blocked: the still image stays */ });
+    }
+
+    video.addEventListener('canplaythrough', function () { clearTimeout(bufferTimer); });
+    video.addEventListener('waiting', function () {
+      // Only count stalls after playback began and while the visitor has not paused.
+      if (video.currentTime > 0 && !userPaused && ++stalls >= MAX_STALLS) giveUp();
+    });
+
+    toggle.addEventListener('click', function () {
+      if (video.paused) {
+        userPaused = false;
+        video.play().then(function () { setState(true); }).catch(function () {});
+      } else {
+        userPaused = true;
+        video.pause();
+        setState(false);
+      }
+    });
+
+    reduceMotion.addEventListener('change', function () {
+      if (reduceMotion.matches && !video.paused) {
+        userPaused = true;
+        video.pause();
+        setState(false);
+      }
+    });
+
+    if (document.readyState === 'complete') {
+      start();
+    } else {
+      window.addEventListener('load', start, { once: true });
+    }
+  })();
+
   /* === MOBILE NAV === */
   const navToggle = document.getElementById('nav-toggle');
   const primaryNav = document.getElementById('primary-nav');
